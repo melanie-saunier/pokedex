@@ -1,0 +1,48 @@
+.pkm_img{
+    width:50%
+}
+
+.pkm_stats_modal{
+    width:100%
+}
+
+.box {
+    width: 100%;
+}
+
+th {
+    text-align: center;
+}
+tbody {
+    scrollbar-width: none;
+}
+abbr{
+    text-decoration: none;
+}
+.hidden {
+    display: none;
+}
+
+.title_center {
+    text-align: center;
+    font-weight: bold;
+    size: 2rem;
+}
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    min-width: 250px;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transform: translateY(-20px);
+  }
+  /* pour voir le toast, on l'affiche en haut à droite avec une transition */
+  .toast.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }

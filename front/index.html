@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <!-- Meta -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Title -->
+    <title>Pokedex</title>
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3C%3Fxml version='1.0' encoding='UTF-8'%3F%3E%3Csvg width='24px' height='24px' stroke-width='1.5' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' color='%23000000'%3E%3Cpath d='M3 3.6V20.4C3 20.7314 3.26863 21 3.6 21H20.4C20.7314 21 21 20.7314 21 20.4V3.6C21 3.26863 20.7314 3 20.4 3H3.6C3.26863 3 3 3.26863 3 3.6Z' stroke='%23000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3Cpath d='M6 6L6 16' stroke='%23000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3Cpath d='M10 6V9' stroke='%23000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3Cpath d='M14 6V13' stroke='%23000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3Cpath d='M18 6V11' stroke='%23000000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3C/path%3E%3C/svg%3E"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <!-- Bulma CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+    />
+
+    <!-- Custom CSS-->
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <!-- ADD YOUR SCRIPTS HERE -->
+     <script type="module" defer src="./assets/js/index.js"></script>
+
+  </head>
+
+  <body>
+    <header class="my-5 my-6">
+      <h1 class="title has-text-centered is-1">Pokedex</h1>
+      <nav
+        class="navbar is-flex is-justify-content-space-evenly"
+        id="navbar_main"
+        role="navigation"
+        aria-label="main navigation"
+      >
+        <a class="navbar-item" id="nav-item-home"> Accueil </a>
+        <a class="navbar-item" id="nav-item-type"> Types </a>
+        <a class="navbar-item" id="nav-item-team"> Equipes </a>
+        <a class="navbar-item" id="nav-item-add-team"> Ajouter une équipe </a>
+        <a class="navbar-item" id="nav-item-compare-pkm"> Comparer des pokemons </a>
+      </nav>
+      <form id="form-search-pkm" class="m-3">
+        <div class="field has-addons has-addons-centered ">
+          <label for="search-pkm" class="label mr-3">Rechercher un pokemon</label>
+          <div class="control ">
+            <input id="search-pkm" class="input" type="text" placeholder="Nom du pokemon">
+          </div>
+          <!-- <div class="control">
+            <button class="button is-primary">Rechercher</button>
+          </div> -->
+        </div>
+      </form>
+    </header>
+
+    <main
+      id="app"
+      class="container is-flex is-align-item-center is-flex-wrap-wrap is-justify-content-space-evenly "
+    >
+      <div id="first-container" class="container is-flex is-align-item-center is-flex-wrap-wrap is-justify-content-space-evenly "
+      >
+        <!-- type btn or compare-pkm form are here -->
+      </div>      
+      <div id="pkm-container" class="container is-flex is-align-item-center is-flex-wrap-wrap is-justify-content-space-evenly "
+      >
+        <!-- les pokemons are here -->
+      </div>  
+      <div id="team-container" class="container is-flex is-align-item-center is-flex-wrap-wrap is-justify-content-space-evenly my-6"
+      >
+        <!-- teams are here -->
+      </div>
+     
+
+    </main>
+    <!-- modale  one pokemon detail -->
+    <dialog id="pkm_detail">
+      <div class="modal is-active">
+        <div class="modal-background close"></div>
+        <div class="modal-card">
+          <header class="modal-card-head">
+            <h2 class="modal-card-title pkm_name">Bulbizarre</h2>
+            <i class="fa fa-window-close close"></i>
+          </header>
+          <section class="modal-card-body is-flex is-flex-direction-row is-align-content-center is-align-items-center">
+            <div class="mr-4">
+              <img  class="pkm_img_modal">
+            </div>
+            <div class="modal-card-content pkm_stats_modal">
+              <h4 class="mb-4">Statistiques</h4>
+              
+              <p class="modal_team_types"></p>
+              <div>
+                <div class="is-flex is-justify-content-space-start">
+                  <div class="">PV:</div>
+                  <div class="pokemon-hp ml-1"></div>
+                </div>
+                <progress id="pkm_hp" class="progress is-danger" value="50" max="255"></progress>
+              </div>
+              <div class="row">
+                <div class="is-flex is-justify-content-space-start">
+                  <div class="">Attaque:</div>
+                  <div class="pokemon-atk ml-1"></div>
+                </div>
+                <progress id="pkm_atk" class="progress is-danger"  max="255"></progress>
+              </div>
+              <div class="row">
+                <div class="is-flex is-justify-content-space-start">
+                  <div class="">Défense:</div>
+                  <div class="pokemon-def ml-1"></div>
+                </div>
+                <progress id="pkm_def" class="progress is-danger" value="90" max="255"></progress>
+              </div>
+              <div class="row">
+                <div class="is-flex is-justify-content-space-start">
+                  <div class="">Attaque Spé:</div>
+                  <div class="pokemon-atk_spe ml-1"></div>
+                </div>
+                <progress id="pkm_atk-spe" class="progress is-danger" value="110" max="255"></progress>
+              </div>
+              <div class="row">
+                <div class="is-flex is-justify-content-space-start">
+                  <div class="">Défense Spé:</div>
+                  <div class="pokemon-def_spe ml-1"></div>
+                </div>
+                <progress id="pkm_def-spe" class="progress is-danger" value="130" max="255"></progress>
+              </div>
+              <div class="row">
+                <div class="is-flex is-justify-content-space-start">
+                  <div class="">Vitesse:</div>
+                  <div class="pokemon-speed ml-1"></div>
+                </div>
+                <progress id="pkm_speed" class="progress is-danger" value="150" max="255"></progress>
+              </div>
+            </div>
+          </section>
+          <footer class="modal-card-foot is-flex">
+            <div class="add_team_container">
+              <form id="form_add_pkm_team">
+                <select class="select">
+                  <!-- insert template option team here -->
+                </select>
+                <button class="button btn_add_team">Ajouter à une équipe</button>
+              </form>
+            </div>
+            <div class="buttons">
+              <button class="button close">Retour</button>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </dialog>
+    <!-- modale add team -->
+    <dialog id="add_team_modal">
+      <div class="modal is-active">
+        <div class="modal-background close"></div>
+        <div class="modal-content">
+          <header class="modal-card-head">
+            <h2 class="modal-card-title team_name">Ajouter une team</h2>
+            <i class="fa fa-window-close close"></i>
+          </header>
+          <div class="modal-card-body">
+            <form id="form_team_modal">
+              <div class="field">
+                <label class="label">Nom</label>
+                <div class="control">
+                  <input class="input" type="text" name="name" required placeholder="Nom de la team">
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">Description</label>
+                <div class="control">
+                  <input class="input" type="text" name="description" placeholder="Facultatif">
+                </div>
+              </div>
+              <div class="control">
+                <button class="button is-primary">Ajouter la team</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <!-- edite team modal -->
+    <dialog id="edit_team_modal">
+      <div class="modal is-active">
+        <div class="modal-background close"></div>
+        <div class="modal-content">
+          <header class="modal-card-head">
+            <h2 class="modal-card-title team_name">Modifier une team</h2>
+            <i class="fa fa-window-close close"></i>
+          </header>
+          <div class="modal-card-body">
+            <form id="form_team_modal">
+              <div class="field">
+                <label class="label">Nouveau nom</label>
+                <div class="control">
+                  <input id="edit-team-name" class="input" type="text" name="name" placeholder="Nom de la team">
+                </div>
+              </div>
+              <div class="field">
+                <label class="label">Nouvelle description</label>
+                <div class="control">
+                  <input id="edit-team-description" class="input" type="text" name="description" placeholder="Facultatif">
+                </div>
+              </div>
+              <div class="control">
+                <button class="button is-primary">Modifier la team</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <!-- modal details team -->
+    <dialog id="team_modal">
+      <div class="modal is-active">
+        <div class="modal-background close"></div>
+        <div class="modal-content">
+          <header class="modal-card-head">
+            <h2 class="modal-card-title team_name"></h2>
+            <form class="hidden">
+              <input type="text" name="team_name" class="modal-card-title input_team_name mr-3">
+            </form>
+            <i class="fa fa-pencil edit mr-3"></i>
+            <i class="fa fa-trash mr-3"></i>
+            <i class="fa fa-window-close close"></i>
+          </header>
+          <div class="modal-card-body">
+            <p class="team_description"></p>
+            <table class="table has-text-centered">
+              <thead>
+                <tr>
+                  <th><abbr title="name">Name</abbr></th>
+                  <th><abbr title="hp">PV</abbr></th>
+                  <th><abbr title="atk">Atk</abbr></th>
+                  <th><abbr title="def">Def</abbr></th>
+                  <th><abbr title="atk_spe">Atk Spe</abbr></th>
+                  <th><abbr title="def_spe">Def Spe</abbr></th>
+                  <th><abbr title="speed">Vit</abbr></th>
+                  <th><abbr title="types">Types</abbr></th>
+                  <th><abbr title="options">Options</abbr></th>
+                </tr>
+              </thead>
+              <tbody id="tbody_team">
+                <!-- add template array details pokemon's team -->
+              </tbody>
+            </table>
+          </div>
+          <footer class="modal-card-foot">
+            <div class="buttons">
+              <button class="button close">Retour</button>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </dialog>
+    <!-- modale delete pokemon -->
+    <dialog id="delete-pokemon-modal">
+      <div class="modal is-active">
+        <div class="modal-background close"></div>
+        <div class="modal-card">
+          <form>
+            <div class="modal-card-head">
+              <p class="modal-card-title">Voulez-vous supprimer ce pokemon ?</p>
+              <button class="delete close" type="button" aria-label="close"></button>
+            </div>
+
+            <div class="modal-card-foot">
+              <div class="buttons">
+                <button class="button is-danger" id="delete-pokemon-button">Supprimer</button>
+                <button class="button close" type="button">Annuler</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+    <!-- modale delete  team -->
+    <dialog id="delete-team-modal">
+      <div class="modal is-active">
+        <div class="modal-background close"></div>
+        <div class="modal-card">
+          <form>
+            <div class="modal-card-head">
+              <p class="modal-card-title">Voulez-vous supprimer cette team ?</p>
+              <button class="delete close" type="button" aria-label="close"></button>
+            </div>
+
+            <div class="modal-card-foot">
+              <div class="buttons">
+                <button class="button is-danger" id="delete-team-button">Supprimer</button>
+                <button class="button close" type="button">Annuler</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </dialog>
+    <!-- modale de gestion d'erreur -->
+    <dialog id="error-modal">
+      <div class="modal is-active">
+        <div class="modal-background close"></div>
+        <div class="modal-card">
+          <div class="modal-card-head">
+            <p class="modal-card-title">❗️ Erreur ❗️</p>
+            <button class="delete close" type="button" aria-label="close"></button>
+          </div>
+
+          <div class="modal-card-body">
+            
+            <p id="error-content">Une erreur est survenue. Merci de rafraîchir la page ou réessayer plus tard.</p>
+          </div>
+
+          <div class="modal-card-foot">
+            <button class="button close" type="button">Fermer</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+    <!-- template one pokemon general homepage -->
+     <template id="pokemon-template">
+       <article class="card mb-6 has-text-centered pt-4 my-6">
+         <a slot="display-pokemon-detail">
+           <div class="card-image">
+             <img class="pkm_img" slot="img-pokemon">
+           </div>
+           <div class="card-content">
+             <p slot="name-pokemon">Bulbizarre</p>
+           </div>
+         </a>
+       </article>
+     </template>
+     <!-- template button type of pokemons -->
+      <template id="type-template">
+        <div class="is-flex is-justify-content-center my-6">
+         <button slot="type" class="button is-flex-grow-1 mx-2">Feu</button>
+       </div>
+      </template>
+      <!-- template general team  -->
+       <template id="team-general-template">
+
+         <section class="container has-text-centered my-6">
+           <div class="mb-1">
+             <h2 class="team-name title" slot="team-title">My Great Team</h2>
+             <p class="team-description subtitle my-5" slot="team-description">Description of My Great Team</p>
+           </div>
+         
+           <div class="imgContainer image is-flex is-justify-content-center my-5">
+            <template id="figure-template">
+              <figure class="image is-64x64 mx-2">
+                <img slot="img-pokemon-team" src="./assets/img/1.webp" class="is-rounded">
+              </figure>
+            </template>
+           </div>
+           <div class="container btnContainer">
+             <button class="button btnModalTeam" slot="btn-details-team">Administrer</button>
+           </div>
+         </section>
+       </template>
+       <!-- template details team -->
+        <template id="details-team-template">
+          <tr>
+            <td slot="pokemon-name">Builbizarre</td>
+            <td slot="pokemon-hp">10</td>
+            <td slot="pokemon-atk">100</td>
+            <td slot="pokemon-def">10</td>
+            <td slot="pokemon-atk_spe">10</td>
+            <td slot="pokemon-def_spe">10</td>
+            <td slot="pokemon-speed">10</td>
+            <td slot="pokemon-types">10</td>
+            <td><i class="fa fa-trash"></i></td>
+          </tr>
+        </template>
+        <!-- template team options -->
+         <template id="option-template">
+            <option value="1">Option 1</option>
+         </template>
+         <!-- teamplate form compare pkm -->
+          <template id="compare-form-template">
+            <form id="form-compare-pkm">
+              <fieldset class="column is-full is-size-3 has-text-weight-bold has-text-centered">Comparer deux Pokemons</fieldset>
+                <div class="is-flex is-justify-content-space-around m-3">
+                  <div class="field mx-4">
+                    <label class="label has-text-centered">Pokemon 1</label>
+                    <div class="control">
+                      <div class="select">
+                        <select id="pokemon-one">
+
+                          <!-- insert pokemon options -->
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field mx-4">
+                    <label class="label has-text-centered">Pokemon 2</label>
+                    <div class="control">
+                      <div class="select">
+                        <select id="pokemon-two">
+                          <!-- insert pokemon options -->
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="control has-text-centered">
+                  <button class="button is-primary">Comparer</button>
+                </div>
+              </form>
+          </template>
+          <!-- template card compare pokemon details -->
+           <template id="template-details-pokemon">
+            <div class="colums column is-half is-multiline card pkm-detail-box my-5">
+              <header class="card-header">
+                <p class="card-header-title pkm_name">Bulbizarre</p>
+              </header>
+            
+              <div class="card-content is-flex is-flex-direction-row is-align-items-center">
+                <div class="mr-4">
+                  <img src="./assets/img/1.webp" class="pkm_img_card">
+                </div>
+            
+                <div class="content pkm_stats_modal">
+                  <h4 class="mb-4">Statistiques</h4>
+                  <p class="modal_team_types"></p>
+            
+                  <div class="mb-2">
+                    <div class="is-flex is-justify-content-space-between">
+                      <span>PV:</span><span class="pokemon-hp ml-1"></span>
+                    </div>
+                    <progress id="pokemon_hp" class="progress is-danger" value="50" max="255"></progress>
+                  </div>
+            
+                  <div class="mb-2">
+                    <div class="is-flex is-justify-content-space-between">
+                      <span>Attaque:</span><span class="pokemon-atk ml-1"></span>
+                    </div>
+                    <progress id="pokemon_atk" class="progress is-danger" value="70" max="255"></progress>
+                  </div>
+            
+                  <div class="mb-2">
+                    <div class="is-flex is-justify-content-space-between">
+                      <span>Défense:</span><span class="pokemon-def ml-1"></span>
+                    </div>
+                    <progress id="pokemon_def" class="progress is-danger" value="90" max="255"></progress>
+                  </div>
+            
+                  <div class="mb-2">
+                    <div class="is-flex is-justify-content-space-between">
+                      <span>Attaque Spé:</span><span class="pokemon-atk_spe ml-1"></span>
+                    </div>
+                    <progress id="pokemon_atkspe" class="progress is-danger" value="110" max="255"></progress>
+                  </div>
+            
+                  <div class="mb-2">
+                    <div class="is-flex is-justify-content-space-between">
+                      <span>Défense Spé:</span><span class="pokemon-def_spe ml-1"></span>
+                    </div>
+                    <progress id="pokemon_defspe" class="progress is-danger" value="130" max="255"></progress>
+                  </div>
+            
+                  <div class="mb-4">
+                    <div class="is-flex is-justify-content-space-between">
+                      <span>Vitesse:</span><span class="pokemon-speed ml-1"></span>
+                    </div>
+                    <progress id="pokemon_speed" class="progress is-danger" value="150" max="255"></progress>
+                  </div>
+                </div>
+              </div>
+            </div>
+           </template>
+           <div id="toast" class="notification is-success is-light toast">
+            Ajout d'une team avec Succès !
+          </div>
+  </body>
+</html>

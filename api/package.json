@@ -1,0 +1,28 @@
+{
+  "name": "api-pokedex",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch index.js",
+    "db:create": "psql -U pokedex -d pokedex -f ./data/sql-version/01.create-tables.sql ",
+    "db:seed": "psql -U pokedex -d pokedex -f ./data/sql-version/02.seed-tables.sql",
+    "db:reset": "npm run db:create && npm run db:seed",
+    "db:createjs": "node src/migrations/01.create-tables.js",
+    "db:seedjs": "node src/migrations/02.seed-tables.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^5.1.0",
+    "express-xss-sanitizer": "^2.0.0",
+    "pg": "^8.16.2",
+    "sequelize": "^6.37.7",
+    "zod": "^3.25.67"
+  }
+}
